@@ -1,0 +1,175 @@
+/* =========== CONTACT (cards + form) =========== */
+
+.contact__container {
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  column-gap: 6rem;
+}
+
+.contact__info {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* ----- CARD ----- */
+
+.contact__card {
+  background-color: var(--container-color);
+  border: 1px solid hsl(var(--hue), var(--sat), 85%);
+  padding: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  /* Changed to 1rem to match App.css button radius consistency */
+  border-radius: 1rem;
+}
+
+.contact__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--title-color);
+}
+
+.contact__card-icon {
+  font-size: 2rem;
+  color: var(--title-color);
+  margin-bottom: 0.5rem;
+}
+
+.contact__card-title {
+  font-size: var(--normal-font-size);
+  font-weight: var(--font-medium);
+}
+
+.contact__card-data {
+  display: block;
+  font-size: var(--small-font-size);
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.contact__button {
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ----- FORM ----- */
+
+.contact__content {
+  width: 420px;
+}
+
+.contact__title {
+  font-size: var(--h3-font-size);
+  margin-bottom: var(--mb-1);
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--mb-2);
+}
+
+/* form field */
+.contact__form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact__form-field label {
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+}
+
+/* inputs & textarea — minimal underline style to match site */
+.contact__form-field input,
+.contact__form-field textarea {
+  border: none;
+  border-bottom: 1px solid hsl(var(--hue), var(--sat), 80%);
+  background: transparent;
+  padding: 0.75rem 0;
+  font-size: var(--normal-font-size);
+  color: var(--title-color);
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  font-family: var(--body-font); /* Ensure font matches body */
+}
+
+/* remove default rounded autofill highlight and color hijack */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+input:-webkit-autofill:hover,
+textarea:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--title-color) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* textarea sizing */
+.contact__form-field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* focus style */
+.contact__form-field input:focus,
+.contact__form-field textarea:focus {
+  border-bottom-color: var(--title-color);
+}
+
+/* placeholder */
+.contact__form-field input::placeholder,
+.contact__form-field textarea::placeholder {
+  color: hsl(var(--hue), var(--sat), 65%);
+}
+
+/* button styling */
+.contact__form .button {
+  margin-top: var(--mb-1);
+  padding: 0.9rem 1.25rem;
+  /* Added transition for smooth hover effect */
+  transition: background-color 0.3s ease;
+}
+
+/* DISABLED STATE (Crucial for EmailJS loading state) */
+.contact__form .button:disabled {
+  background-color: hsl(var(--hue), var(--sat), 80%); /* Greyed out */
+  color: #fff;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+/* Tablet/Laptop breakpoint: 
+   Stacks the layout earlier (at 920px) to prevent horizontal scroll 
+   caused by the fixed 420px width + large gap on smaller screens.
+*/
+@media screen and (max-width: 920px) {
+  .contact__container {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .contact__content {
+    width: 100%;
+  }
+}
+
+/* Mobile breakpoint (from your original) */
+@media screen and (max-width: 768px) {
+  .contact__container {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .contact__content {
+    width: 100%;
+  }
+}

@@ -1,0 +1,115 @@
+/*==================== TESTIMONIALS CSS (Sleek & Minimalist) ====================*/
+
+.testimonial__container {
+  max-width: 700px;
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+/* CRITICAL FIX: Ensure Swiper slides respect the content height */
+.swiper-slide {
+  height: auto !important;
+  display: flex;
+}
+
+/* The Card */
+.testimonial__card {
+  background-color: var(--container-color);
+  /* MATCHES SERVICES STYLE: Clean border instead of heavy shadow */
+  border: 1px solid hsl(var(--hue), var(--sat), 85%);
+  border-radius: 1rem; /* Matches Services Card Radius */
+  padding: 3rem 2.5rem;
+  text-align: center;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  
+  /* Subtle transition only */
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Active Slide State - Minimalist Approach */
+.swiper-slide-active .testimonial__card {
+  border-color: var(--title-color); /* Highlight border instead of popping size */
+}
+
+/* Avatar Image */
+.testimonial__img {
+  width: 70px; /* Slightly smaller for sleekness */
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--mb-1);
+  /* Clean border matching the card */
+  border: 2px solid hsl(var(--hue), var(--sat), 90%);
+}
+
+.testimonial__name {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+  margin-bottom: var(--mb-0-25); /* Tighter spacing */
+  margin-top: var(--mb-0-5);
+}
+
+/* Description Styling */
+.testimonial__description {
+  font-size: var(--normal-font-size); /* Slightly larger for readability */
+  color: var(--text-color);
+  line-height: 1.6;
+  font-weight: var(--font-normal);
+  font-style: normal;
+  position: relative;
+  z-index: 1;
+}
+
+/* Stylish Decorative Quote Mark */
+.testimonial__description::before {
+  content: "“";
+  font-family: serif; /* Elegant serif quote */
+  font-size: 4rem;
+  color: var(--title-color);
+  opacity: 0.1; /* Very subtle watermark effect */
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  line-height: 1;
+}
+
+/*==================== SWIPER PAGINATION ====================*/
+
+.swiper-pagination {
+  bottom: 0 !important;
+}
+
+.swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  background-color: hsl(var(--hue), var(--sat), 75%);
+  opacity: 1;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  border-radius: 4px; /* Pill shape, but smaller */
+}
+
+.swiper-pagination-bullet-active {
+  width: 16px;
+  background-color: var(--title-color);
+}
+
+/*==================== RESPONSIVE DESIGN ====================*/
+
+@media screen and (max-width: 768px) {
+  .testimonial__card {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  /* Adjust quote size for mobile */
+  .testimonial__description::before {
+    font-size: 3rem;
+    top: -1.5rem;
+  }
+}
